@@ -5,7 +5,6 @@ import com.boombabob.fabricserveressentials.Main;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 
@@ -22,7 +21,6 @@ public class ScheduleCommand implements ISECommand {
     public void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         if (Main.CONFIG.scheduleCommandEnabled) {
             final LiteralCommandNode<ServerCommandSource> scheduleCommandNode = dispatcher.register(literal("scheduleCommand")
-                .requires(Permissions.require("%s.scheduleCommand".formatted(Main.MODID)))
                 .requires(source -> source.hasPermissionLevel(4))
                 .then(literal("set")
                     .then(argument("repeats", bool())
@@ -53,7 +51,6 @@ public class ScheduleCommand implements ISECommand {
                         return Command.SINGLE_SUCCESS;
                     })));
             dispatcher.register(literal("schCmd")
-                    .requires(Permissions.require("%s.scheduleCommand".formatted(Main.MODID)))
                     .requires(source -> source.hasPermissionLevel(4))
                     .redirect(scheduleCommandNode));
         }

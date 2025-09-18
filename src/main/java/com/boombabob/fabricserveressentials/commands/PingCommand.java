@@ -3,7 +3,6 @@ package com.boombabob.fabricserveressentials.commands;
 import com.boombabob.fabricserveressentials.Main;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.text.Text;
@@ -14,7 +13,6 @@ public class PingCommand implements ISECommand {
     public void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         if (Main.CONFIG.pingCommandEnabled) {
             dispatcher.register(literal("ping")
-                .requires(Permissions.require("%s.ping".formatted(Main.MODID)))
                 .requires(ServerCommandSource::isExecutedByPlayer)
                 .executes(context ->
                 {

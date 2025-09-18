@@ -4,7 +4,6 @@ import com.boombabob.fabricserveressentials.Main;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item.TooltipContext;
@@ -31,7 +30,6 @@ public class FlexItemCommand implements ISECommand{
         if (Main.CONFIG.flexItemCommandEnabled) {
             final LiteralCommandNode<ServerCommandSource> flexItemCommandNode = dispatcher.register(literal("flexItem"));
             dispatcher.register(literal("flexItem")
-                .requires(Permissions.require("%s.flexItem".formatted(Main.MODID)))
                 .requires(ServerCommandSource::isExecutedByPlayer)
                 .executes(context -> flexItem(
                     context.getSource().getPlayer(),
@@ -62,8 +60,8 @@ public class FlexItemCommand implements ISECommand{
 
             // Make item info show up when hovered
             itemStackName.setStyle(itemStackName.getStyle().withHoverEvent(
-                    new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackContent(itemStack)))
-            );
+                    new HoverEvent.ShowItem(itemStack)
+            ));
             Text message = sourcePlayer.getDisplayName().copy().append(" has ").append(itemStackName);
 
             for (ServerPlayerEntity player : recipientPlayers) {
