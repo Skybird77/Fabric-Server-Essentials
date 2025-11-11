@@ -103,7 +103,7 @@ public class CommandScheduler {
      * @param command Command to be executed
      */
     public static void runCommand(String command) {
-        Main.getServer().getCommandManager().executeWithPrefix(Main.getServer().getCommandSource(), command);
+        Main.getServer().getCommandManager().parseAndExecute(Main.getServer().getCommandSource(), command);
     }
 
     public static int listScheduledCommands(CommandContext<ServerCommandSource> context) {

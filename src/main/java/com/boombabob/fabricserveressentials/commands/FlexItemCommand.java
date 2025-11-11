@@ -48,7 +48,7 @@ public class FlexItemCommand implements ISECommand{
     public static int flexItem(PlayerEntity sourcePlayer, Collection<ServerPlayerEntity> recipientPlayers) {
         ItemStack itemStack = sourcePlayer.getEquippedStack(EquipmentSlot.MAINHAND);
         if (!itemStack.isOf(Items.AIR)) {
-            List<Text> itemStackToolip = itemStack.getTooltip(TooltipContext.create(sourcePlayer.getWorld()), sourcePlayer, TooltipType.ADVANCED);
+            List<Text> itemStackToolip = itemStack.getTooltip(TooltipContext.create(sourcePlayer.getEntityWorld()), sourcePlayer, TooltipType.ADVANCED);
             MutableText itemStackName;
             if (itemStack.getCount() == 1) {
                 itemStackName = itemStackToolip.get(0).copy();
